@@ -5,10 +5,14 @@
   "packageManager": "pnpm@12.10.1",
   "scripts": {
     "build": "slidev build",
+    "build:v2": "slidev build redesign/slides.md",
     "dev": "node ../scripts/slidev-dev.mjs .",
+    "dev:v2": "node ../scripts/slidev-dev.mjs . redesign/slides.md --port 3031",
     "export": "slidev export"
   },
   "dependencies": {
+    "@fontsource-variable/onest": "5.3.1",
+    "@fontsource-variable/unbounded": "5.3.0",
     "@slidev/cli": "^52.20.1",
     "vue": "^3.5.43"
   }

@@ -1,0 +1,246 @@
+/* «Музей непрожитых жизней», v2: минимализм в палитре первой версии.
+   Главный акцент — линза (компонент Lens): кольцо из цветов палитры,
+   окно в другую жизнь. Всё остальное тихое: тёмный фон, воздух, крупная
+   типографика. Стили скоупим под .slidev-layout.mu, чтобы не задеть UI
+   презентера. Минимальный кегль — 1rem (16px). */
+
+:root {
+  --mu-ink: #07060f;
+  --mu-surface: #120f26;
+  --mu-text: #e8f6ff;
+  --mu-dim: rgba(232, 246, 255, 0.62);
+  --mu-hair: rgba(232, 246, 255, 0.1);
+  --mu-cyan: #00f0ff;
+  --mu-violet: #9d4dff;
+  --mu-magenta: #ff2a6d;
+  --mu-yellow: #f9f002;
+  --mu-spectrum: conic-gradient(
+    from 0deg,
+    var(--mu-cyan),
+    var(--mu-violet),
+    var(--mu-magenta),
+    var(--mu-yellow),
+    var(--mu-cyan)
+  );
+  --mu-display: "Unbounded Variable", "Unbounded", system-ui, sans-serif;
+  --mu-body: "Onest Variable", "Onest", system-ui, sans-serif;
+  --mu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mu-radius: 1.5rem;
+}
+
+/* ---------- основа слайда ---------- */
+
+.slidev-layout.mu {
+  position: relative;
+  height: 100%;
+  padding: 4rem 3rem 2.5rem;
+  overflow: hidden;
+  color: var(--mu-text);
+  font-family: var(--mu-body);
+  font-size: 1.25rem;
+  line-height: 1.45;
+  font-feature-settings: "tnum" 0;
+  /* мягкий верхний свет, как в зале музея */
+  background:
+    radial-gradient(60% 55% at 50% -14%, rgba(157, 77, 255, 0.17), transparent 70%),
+    radial-gradient(45% 45% at 100% 115%, rgba(0, 240, 255, 0.07), transparent 70%),
+    var(--mu-ink);
+}
+
+.slidev-layout.mu h1,
+.slidev-layout.mu h2 {
+  margin: 0;
+  font-family: var(--mu-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.slidev-layout.mu h2 {
+  margin-bottom: 2rem;
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+.slidev-layout.mu p {
+  margin: 0;
+}
+
+/* ---------- фраза на весь слайд ---------- */
+
+.slidev-layout.mu .statement {
+  max-width: 16ch;
+  font-family: var(--mu-display);
+  font-size: 3.25rem;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+/* финальный призыв: текст залит спектром линзы */
+.slidev-layout.mu .statement.final {
+  max-width: none;
+  font-size: 6.5rem;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(100deg, var(--mu-cyan), var(--mu-violet) 45%, var(--mu-magenta) 80%, var(--mu-yellow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- тон тезиса: точка-индикатор ---------- */
+/* нейтральный — белый, .ok — вывод (жёлтый), .no — проблема (маджента) */
+
+.slidev-layout.mu .thesis,
+.slidev-layout.mu .row,
+.slidev-layout.mu .offer-item {
+  --tone: rgba(232, 246, 255, 0.7);
+}
+.slidev-layout.mu .ok {
+  --tone: var(--mu-yellow);
+}
+.slidev-layout.mu .no {
+  --tone: var(--mu-magenta);
+}
+
+/* ---------- тезисы-карточки ---------- */
+
+.slidev-layout.mu .theses {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.slidev-layout.mu .thesis {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 150px;
+  padding: 1.5rem 1.75rem;
+  text-align: left;
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
+  border-radius: var(--mu-radius);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 7%, transparent), rgba(255, 255, 255, 0.015) 60%);
+}
+.slidev-layout.mu .thesis::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  left: 1.75rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 14px var(--tone);
+}
+.slidev-layout.mu .thesis p {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* ---------- тезисы-строки ---------- */
+
+.slidev-layout.mu .rows {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: left;
+}
+.slidev-layout.mu .row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.375rem 0.25rem;
+  border-top: 1px solid var(--mu-hair);
+}
+.slidev-layout.mu .row:last-child {
+  border-bottom: 1px solid var(--mu-hair);
+}
+.slidev-layout.mu .row::before {
+  content: "";
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 14px var(--tone);
+}
+.slidev-layout.mu .row p {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- карточки с картинкой ---------- */
+
+.slidev-layout.mu .offer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+}
+.slidev-layout.mu .offer-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  padding: 0.625rem 0.625rem 1.25rem;
+  text-align: left;
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
+  border-radius: var(--mu-radius);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--tone) 7%, transparent), rgba(255, 255, 255, 0.015) 60%);
+}
+.slidev-layout.mu .offer-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+.slidev-layout.mu .offer-item p {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+  font-family: var(--mu-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.slidev-layout.mu .offer-item p::before {
+  content: "";
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 14px var(--tone);
+}
+
+/* ---------- появление по клику: из расфокуса ---------- */
+
+.slidev-layout.mu .slidev-vclick-target {
+  transition:
+    opacity 0.6s var(--mu-ease),
+    transform 0.6s var(--mu-ease),
+    filter 0.6s var(--mu-ease);
+}
+.slidev-layout.mu .slidev-vclick-hidden {
+  transform: translateY(14px) scale(0.985);
+  filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slidev-layout.mu .slidev-vclick-target {
+    transition: opacity 0.2s linear;
+  }
+  .slidev-layout.mu .slidev-vclick-hidden {
+    transform: none;
+    filter: none;
+  }
+}
