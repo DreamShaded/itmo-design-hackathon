@@ -2,7 +2,6 @@
 theme: none
 colorSchema: dark
 title: "Музей непрожитых жизней"
-routerMode: hash
 transition: fade
 mdc: true
 duration: 5min

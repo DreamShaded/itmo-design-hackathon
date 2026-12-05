@@ -4,8 +4,19 @@
 Базовая тема — копия `slidev-theme-vzhyx` в `./slidev-theme-vzhyx` (шрифт
 JetBrains Mono), всё киберпанк-оформление лежит в самой колоде.
 
-Опубликован на GitHub Pages: <https://dreamshaded.github.io/itmo-design-hackathon/>.
-Деплой — `.github/workflows/deploy.yml` на каждый push в `main`.
+На GitHub Pages две версии:
+
+- <https://dreamshaded.github.io/itmo-design-hackathon/> — основная,
+  редизайн из `redesign/`;
+- <https://dreamshaded.github.io/itmo-design-hackathon/v1/> — первая,
+  киберпанк-колода из корня репо.
+
+Деплой — `.github/workflows/deploy.yml` на каждый push в `main`: сначала
+редизайн собирается в `dist/`, потом v1 в `dist/v1/`. Корневой `404.html`
+на Pages принадлежит редизайну, поэтому глубокие ссылки работают только
+у него (обычный history-роутинг). У v1 роутинг на хэшах
+(`routerMode: hash`, ссылки вида `/v1/#/5`), иначе ссылка на слайд v1
+открыла бы редизайн.
 
 Репозиторий — сабмодуль монорепо `speech-and-reports`. Скрипт `pnpm dev`
 ходит в общий лаунчер `../scripts/slidev-dev.mjs`, поэтому работает только
@@ -24,20 +35,19 @@ pnpm export
 минималистичном оформлении: тёмный фон, палитра v1, шрифты Unbounded и
 Onest (ставятся из npm через `@fontsource`, работают офлайн). Главный
 акцент — компонент `Lens`, светящееся кольцо из цветов палитры на титуле
-и на финальном слайде. Опубликован на
-<https://dreamshaded.github.io/itmo-design-hackathon/v2/>.
+и на финальном слайде. На Pages это основная версия, в корне сайта.
 
 ```bash
 pnpm dev:v2    # http://localhost:3031/, можно параллельно с pnpm dev
-pnpm build:v2 --base /itmo-design-hackathon/v2/ --out ../dist/v2
+pnpm build:v2 --base /itmo-design-hackathon/ --out ../dist
 ```
+
+`--out` считается от папки колоды (`redesign/`), отсюда `../dist`.
 
 Колода v2 — `theme: none`, всё оформление в `redesign/styles/main.css`,
 layout'ы `mu-cover`, `mu-slide`, `mu-statement`, компоненты `Lens`,
 `Progress`, `Exhibit` (фото с подсветкой из размытой копии кадра),
-`PhotoStack`. Роутинг на хэшах (`routerMode: hash`): корневой `404.html`
-на Pages принадлежит v1 и не умеет отдавать глубокие ссылки v2.
-Картинки продублированы в `redesign/public/images/`: при правке
+`PhotoStack`. Картинки продублированы в `redesign/public/images/`: при правке
 картинки в v1 обнови и копию.
 
 ## Layout'ы

@@ -2,6 +2,7 @@
 theme: ./slidev-theme-vzhyx
 colorSchema: dark
 title: "ITMO Design Hackathon"
+routerMode: hash
 transition: slide-left
 mdc: true
 duration: 5min

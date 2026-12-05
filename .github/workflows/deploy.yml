@@ -30,13 +30,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm build --base /${{ github.event.repository.name }}/
-
-      # редизайн собирается в подпапку v2/ поверх основной колоды;
+      # основная версия на Pages — редизайн из redesign/, он в корне сайта;
       # --out считается от папки колоды (redesign/), поэтому ../dist
-      - name: Build redesign (v2)
-        run: pnpm build:v2 --base /${{ github.event.repository.name }}/v2/ --out ../dist/v2
+      - name: Build redesign (main)
+        run: pnpm build:v2 --base /${{ github.event.repository.name }}/ --out ../dist
+
+      # первая, киберпанк-версия — в подпапку v1/ поверх редизайна;
+      # собирается второй, иначе сборка редизайна очистит dist целиком
+      - name: Build v1
+        run: pnpm build --base /${{ github.event.repository.name }}/v1/ --out dist/v1
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
