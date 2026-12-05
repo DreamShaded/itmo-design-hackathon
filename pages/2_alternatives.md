@@ -75,8 +75,6 @@ layout: cp-slide
   { src: '/images/life-doctor.jpg', alt: 'Врач со стетоскопом', title: 'Фото: Shixart1985, CC BY 2.0, Wikimedia Commons' },
 ]" />
 
-<div class="credits">фото: Wikimedia Commons · дворник — Svetlov Artem, CC BY 4.0 · врач — Shixart1985, CC BY 2.0</div>
-
 <!--
 Или попроще.
 Каждую секунду добавляется фото: спортсмен, балерина, дворник, врач.
