@@ -15,10 +15,19 @@ layout: cp-slide
 
 ## Что предлагаем
 
-<div class="cards big" style="grid-template-columns: repeat(3, 1fr)">
-  <div class="card" v-click="1"><p class="card-lead">VR Шлем</p></div>
-  <div class="card" v-click="2"><p class="card-lead">Чип</p></div>
-  <div class="card ok" v-click="3"><p class="card-lead">Сны</p></div>
+<div class="cards big media" style="grid-template-columns: repeat(3, 1fr)">
+  <div class="card" v-click="1">
+    <img src="/images/offer-vr.jpg" alt="Смеющийся человек в футуристических очках" style="object-position: 50% 25%">
+    <p class="card-lead">VR Шлем</p>
+  </div>
+  <div class="card" v-click="2">
+    <img src="/images/offer-chip.jpg" alt="Голова с микрочипом в мозге">
+    <p class="card-lead">Чип</p>
+  </div>
+  <div class="card ok" v-click="3">
+    <img src="/images/offer-dreams.jpg" alt="Сюрреалистичная картина: кровать на ногах шагает по пустыне">
+    <p class="card-lead">Сны</p>
+  </div>
 </div>
 
 <!--
