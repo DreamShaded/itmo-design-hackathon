@@ -42,7 +42,10 @@ layout: mu-slide
 layout: mu-slide
 ---
 
-<Exhibit src="/images/drugs.jpg" alt="Рисунок: довольный человечек со шприцем в руке" />
+<div class="pair">
+  <Exhibit src="/images/drugs.jpg" alt="Рисунок: довольный человечек со шприцем в руке" />
+  <Exhibit src="/images/drugs-trip.jpg" alt="Неоновый дворец, где фрукты с человеческими лицами" />
+</div>
 
 <!--
 Спиться или наркотики.

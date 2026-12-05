@@ -87,6 +87,19 @@
   color: transparent;
 }
 
+/* ---------- два фото рядом, одной высоты ---------- */
+
+.slidev-layout.mu .pair {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+}
+.slidev-layout.mu .pair > .exhibit {
+  margin: 0;
+}
+
 /* ---------- тон тезиса: точка-индикатор ---------- */
 /* нейтральный — белый, .ok — вывод (жёлтый), .no — проблема (маджента) */
 
