@@ -128,6 +128,19 @@
   }
 }
 
+/* одна фраза на весь слайд, без заголовка */
+.slidev-layout.cp .fullscreen {
+  margin: 0;
+  width: 100%;
+  font-size: 5.25rem;
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--cp-cyan);
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+  text-wrap: balance;
+}
+
 /* крупный вопрос/тезис под заголовком */
 .slidev-layout.cp .lead {
   margin: 0;
@@ -151,7 +164,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.4rem;
 }
 .slidev-layout.cp .photo img {

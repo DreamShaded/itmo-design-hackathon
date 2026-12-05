@@ -24,7 +24,7 @@ pnpm export
 | --- | --- | --- |
 | `cp-cover` | обложка и финальный слайд: глитч-заголовок, сетка-пол | `event`, `date`, `tags` |
 | `cp-chapter` | разделитель акта: контурный номер, «загрузка модуля» | `act`, `actTitle` (латиницей, идёт в HUD) |
-| `cp-slide` | обычный слайд | `contentPos` (top/center/bottom), `contentAlign` (left/center) |
+| `cp-slide` | обычный слайд, по умолчанию контент сверху и по центру | `contentPos` (top/center/bottom), `contentAlign` (center/left) |
 | `cp-cols` | две колонки, правая через `::right::` | `leftWidth`, `rightAlign` |
 
 HUD (`components/HudChrome.vue`) сам показывает текущий акт
@@ -36,7 +36,8 @@ HUD (`components/HudChrome.vue`) сам показывает текущий ак
 `.cards` + `.card` (`.ok` — жёлтый вывод, `.no` — маджента-проблема),
 `.stat` + `.gnum`, `.flow` + `.arrow`, `.chip` (`.magenta`, `.yellow`),
 `.term` (`.prompt`, `.done`), `.neon`, `img.shot`, `.id-card`,
-`h2.pivot` (одна крупная фраза на слайде), `.lead`, `.card-lead`,
+`h2.pivot` (одна крупная фраза на слайде), `.fullscreen` (фраза на весь
+слайд без заголовка), `.lead`, `.card-lead`,
 `figure.photo` (фото под заголовком + `figcaption` с источником).
 
 `.term` вешаем только на `<pre>`: внутри `<div>` компилятор Vue схлопывает

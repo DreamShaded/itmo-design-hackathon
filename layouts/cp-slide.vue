@@ -1,12 +1,13 @@
 <script setup lang="ts">
 // Обычный слайд: тёмная сетка + HUD. Контракт contentPos / contentAlign
-// тот же, что у simple-slide в соседних докладах.
+// тот же, что у simple-slide в соседних докладах, но по умолчанию контент
+// сверху и по центру: так автор просит раскладывать эту колоду.
 import { computed } from "vue";
 import HudChrome from "../components/HudChrome.vue";
 
 const props = defineProps({
 	contentPos: { type: String, default: "top" },
-	contentAlign: { type: String, default: "left" },
+	contentAlign: { type: String, default: "center" },
 });
 
 const posClass = computed(
