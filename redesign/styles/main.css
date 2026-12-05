@@ -100,6 +100,37 @@
   margin: 0;
 }
 
+/* ---------- финал: картинка слева, призыв с линзой справа ---------- */
+
+.slidev-layout.mu .finale {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  width: 100%;
+}
+.slidev-layout.mu .finale > .exhibit {
+  flex: none;
+  margin: 0;
+}
+.slidev-layout.mu .finale > .exhibit .shot {
+  max-height: 390px;
+}
+/* колонка позиционирована: Lens встаёт по её центру, за текстом */
+.slidev-layout.mu .finale-call {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 390px;
+}
+.slidev-layout.mu .finale-call .statement.final {
+  position: relative;
+  z-index: 1;
+  font-size: 4rem;
+}
+
 /* ---------- тон тезиса: точка-индикатор ---------- */
 /* нейтральный — белый, .ok — вывод (жёлтый), .no — проблема (маджента) */
 

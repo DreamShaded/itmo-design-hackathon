@@ -88,10 +88,15 @@ layout: mu-slide
 
 ---
 layout: mu-statement
-lens: true
 ---
 
-<p class="statement final">Решайся!</p>
+<div class="finale">
+  <Exhibit src="/images/finale.jpg" alt="Ядерный гриб над водой и надпись «Индивидуальный опыт»" />
+  <div class="finale-call">
+    <Lens :size="340" />
+    <p class="statement final">Решайся!</p>
+  </div>
+</div>
 
 <!--
 Решайся!
