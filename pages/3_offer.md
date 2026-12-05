@@ -53,16 +53,18 @@ layout: cp-slide
 
 ## Приходи к нам в музей непрожитых жизней
 
-<div class="cards big" style="grid-template-columns: repeat(3, 1fr)">
+<div class="cards big" style="grid-template-columns: repeat(2, 1fr)">
   <div class="card" v-click="1"><p class="card-lead">онлайн или оффлайн</p></div>
   <div class="card" v-click="2"><p class="card-lead">анонимно или публично</p></div>
-  <div class="card no" v-click="3"><p class="card-lead">18+</p></div>
+  <div class="card ok" v-click="3"><p class="card-lead">любой сценарий жизни</p></div>
+  <div class="card no" v-click="4"><p class="card-lead">18+</p></div>
 </div>
 
 <!--
 Приходи к нам в музей непрожитых жизней.
 [click] Онлайн или оффлайн.
 [click] Анонимно или публично.
+[click] Любой сценарий жизни.
 [click] 18+.
 -->
 
