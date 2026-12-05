@@ -117,9 +117,12 @@
 }
 /* тёмное стекло под текстом: у самого текста фон занят градиентом
    (background-clip: text), поэтому подложка — отдельная обёртка */
+/* подложка опущена к низу картинки и закрывает слово «Опыт» на ней */
 .slidev-layout.mu .finale-plate {
   position: relative;
   z-index: 1;
+  align-self: end;
+  margin-bottom: 0.25rem;
   padding: 0.75rem 2rem 1rem;
   border-radius: 999px;
   background: rgba(7, 6, 15, 0.74);
