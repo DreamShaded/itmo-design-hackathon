@@ -20,6 +20,15 @@ const props = defineProps({
 	interval: { type: Number, default: 1000 },
 });
 
+// Slidev дописывает base (на Pages это /itmo-design-hackathon/) только к
+// <img> прямо в markdown, а пропсы компонента уходят в DOM как есть.
+// Поэтому корневые пути из public/ резолвим сами; внешние URL не трогаем.
+const BASE = import.meta.env.BASE_URL;
+function withBase(src: string): string {
+	if (/^(?:[a-z]+:)?\/\//i.test(src) || src.startsWith("data:")) return src;
+	return `${BASE.replace(/\/$/, "")}/${src.replace(/^\//, "")}`;
+}
+
 const isActive = useIsSlideActive();
 const { $renderContext } = useSlideContext();
 
@@ -70,7 +79,7 @@ onBeforeUnmount(stop);
     <img
       v-for="(photo, i) in props.photos"
       :key="photo.src"
-      :src="photo.src"
+      :src="withBase(photo.src)"
       :alt="photo.alt"
       :title="photo.title"
       class="stack-item"
