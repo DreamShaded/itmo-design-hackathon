@@ -18,6 +18,28 @@ pnpm build
 pnpm export
 ```
 
+## Редизайн (v2)
+
+В `redesign/` лежит копия доклада с тем же контентом и заметками, но в
+минималистичном оформлении: тёмный фон, палитра v1, шрифты Unbounded и
+Onest (ставятся из npm через `@fontsource`, работают офлайн). Главный
+акцент — компонент `Lens`, светящееся кольцо из цветов палитры на титуле
+и на финальном слайде. Опубликован на
+<https://dreamshaded.github.io/itmo-design-hackathon/v2/>.
+
+```bash
+pnpm dev:v2    # http://localhost:3031/, можно параллельно с pnpm dev
+pnpm build:v2 --base /itmo-design-hackathon/v2/ --out ../dist/v2
+```
+
+Колода v2 — `theme: none`, всё оформление в `redesign/styles/main.css`,
+layout'ы `mu-cover`, `mu-slide`, `mu-statement`, компоненты `Lens`,
+`Progress`, `Exhibit` (фото с подсветкой из размытой копии кадра),
+`PhotoStack`. Роутинг на хэшах (`routerMode: hash`): корневой `404.html`
+на Pages принадлежит v1 и не умеет отдавать глубокие ссылки v2.
+Картинки продублированы в `redesign/public/images/`: при правке
+картинки в v1 обнови и копию.
+
 ## Layout'ы
 
 | Layout | Назначение | Фронтматтер |

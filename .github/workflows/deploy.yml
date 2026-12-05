@@ -33,6 +33,11 @@ jobs:
       - name: Build
         run: pnpm build --base /${{ github.event.repository.name }}/
 
+      # редизайн собирается в подпапку v2/ поверх основной колоды;
+      # --out считается от папки колоды (redesign/), поэтому ../dist
+      - name: Build redesign (v2)
+        run: pnpm build:v2 --base /${{ github.event.repository.name }}/v2/ --out ../dist/v2
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
