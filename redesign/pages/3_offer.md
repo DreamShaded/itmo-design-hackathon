@@ -92,8 +92,7 @@ layout: mu-statement
 
 <div class="finale">
   <Exhibit src="/images/finale.jpg" alt="Ядерный гриб над водой и надпись «Индивидуальный опыт»" />
-  <div class="finale-call">
-    <Lens :size="340" />
+  <div class="finale-plate">
     <p class="statement final">Решайся!</p>
   </div>
 </div>

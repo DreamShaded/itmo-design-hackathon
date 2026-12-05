@@ -100,35 +100,37 @@
   margin: 0;
 }
 
-/* ---------- финал: картинка слева, призыв с линзой справа ---------- */
+/* ---------- финал: призыв поверх картинки ---------- */
 
+/* картинка и подложка в одной ячейке грида — подложка ложится по центру */
 .slidev-layout.mu .finale {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2.5rem;
-  width: 100%;
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  margin: 0 auto;
+}
+.slidev-layout.mu .finale > * {
+  grid-area: 1 / 1;
 }
 .slidev-layout.mu .finale > .exhibit {
-  flex: none;
   margin: 0;
 }
-.slidev-layout.mu .finale > .exhibit .shot {
-  max-height: 390px;
-}
-/* колонка позиционирована: Lens встаёт по её центру, за текстом */
-.slidev-layout.mu .finale-call {
-  position: relative;
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  height: 390px;
-}
-.slidev-layout.mu .finale-call .statement.final {
+/* тёмное стекло под текстом: у самого текста фон занят градиентом
+   (background-clip: text), поэтому подложка — отдельная обёртка */
+.slidev-layout.mu .finale-plate {
   position: relative;
   z-index: 1;
-  font-size: 4rem;
+  padding: 0.75rem 2rem 1rem;
+  border-radius: 999px;
+  background: rgba(7, 6, 15, 0.74);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow:
+    0 0 0 1px rgba(232, 246, 255, 0.16),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.slidev-layout.mu .finale-plate .statement.final {
+  font-size: 3.25rem;
 }
 
 /* ---------- тон тезиса: точка-индикатор ---------- */
