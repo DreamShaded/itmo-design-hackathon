@@ -100,42 +100,6 @@
   margin: 0;
 }
 
-/* ---------- финал: призыв поверх картинки ---------- */
-
-/* картинка и подложка в одной ячейке грида — подложка ложится по центру */
-.slidev-layout.mu .finale {
-  display: grid;
-  place-items: center;
-  width: fit-content;
-  margin: 0 auto;
-}
-.slidev-layout.mu .finale > * {
-  grid-area: 1 / 1;
-}
-.slidev-layout.mu .finale > .exhibit {
-  margin: 0;
-}
-/* тёмное стекло под текстом: у самого текста фон занят градиентом
-   (background-clip: text), поэтому подложка — отдельная обёртка */
-/* подложка опущена к низу картинки и закрывает слово «Опыт» на ней */
-.slidev-layout.mu .finale-plate {
-  position: relative;
-  z-index: 1;
-  align-self: end;
-  margin-bottom: 0.25rem;
-  padding: 0.75rem 2rem 1rem;
-  border-radius: 999px;
-  background: rgba(7, 6, 15, 0.74);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
-  backdrop-filter: blur(16px) saturate(1.3);
-  box-shadow:
-    0 0 0 1px rgba(232, 246, 255, 0.16),
-    0 24px 60px rgba(0, 0, 0, 0.55);
-}
-.slidev-layout.mu .finale-plate .statement.final {
-  font-size: 3.25rem;
-}
-
 /* ---------- тон тезиса: точка-индикатор ---------- */
 /* нейтральный — белый, .ok — вывод (жёлтый), .no — проблема (маджента) */
 

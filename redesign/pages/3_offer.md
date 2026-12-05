@@ -87,15 +87,21 @@ layout: mu-slide
 -->
 
 ---
-layout: mu-statement
+layout: mu-slide
 ---
 
-<div class="finale">
-  <Exhibit src="/images/finale.jpg" alt="Ядерный гриб над водой и надпись «Индивидуальный опыт»" />
-  <div class="finale-plate">
-    <p class="statement final">Решайся!</p>
-  </div>
-</div>
+<Exhibit src="/images/finale.jpg" alt="Ядерный гриб над водой и надпись «Индивидуальный опыт»" />
+
+<!--
+Индивидуальный опыт.
+-->
+
+---
+layout: mu-statement
+lens: true
+---
+
+<p class="statement final">Решайся!</p>
 
 <!--
 Решайся!
