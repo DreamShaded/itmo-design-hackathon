@@ -2,7 +2,7 @@
 layout: mu-statement
 ---
 
-<p class="statement">Вы получите безопасный опыт</p>
+<SplitText class="statement" text="Вы получите безопасный опыт" />
 
 <!--
 Вы получите безопасный опыт.

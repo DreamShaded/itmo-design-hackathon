@@ -2,7 +2,7 @@
 layout: mu-statement
 ---
 
-<p class="statement">поднимите руки, кто не&nbsp;сожалеет ни&nbsp;о&nbsp;чём в&nbsp;своей жизни</p>
+<SplitText class="statement" text="поднимите руки, кто не&nbsp;сожалеет ни&nbsp;о&nbsp;чём в&nbsp;своей жизни" />
 
 <!--
 Поднимите руки, кто не сожалеет ни о чём в своей жизни.

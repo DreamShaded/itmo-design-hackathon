@@ -2,7 +2,7 @@
 layout: mu-statement
 ---
 
-<p class="statement">А что, если прожить жизнь иначе?</p>
+<SplitText class="statement" text="А что, если прожить жизнь иначе?" />
 
 <!--
 А что, если прожить жизнь иначе?
