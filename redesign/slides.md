@@ -2,7 +2,7 @@
 theme: none
 colorSchema: dark
 title: "Музей непрожитых жизней"
-transition: fade
+transition: mu-next | mu-prev
 mdc: true
 duration: 5min
 defaults:

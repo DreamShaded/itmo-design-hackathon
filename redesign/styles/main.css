@@ -271,24 +271,118 @@
   box-shadow: 0 0 14px var(--tone);
 }
 
-/* ---------- появление по клику: из расфокуса ---------- */
+/* ---------- переход между слайдами: «наезд камеры» ---------- */
+/* вперёд: новый слайд проявляется из лёгкого приближения и расфокуса,
+   старый отъезжает назад; назад — зеркально */
 
-.slidev-layout.mu .slidev-vclick-target {
+.mu-next-enter-active,
+.mu-next-leave-active,
+.mu-prev-enter-active,
+.mu-prev-leave-active {
   transition:
-    opacity 0.6s var(--mu-ease),
-    transform 0.6s var(--mu-ease),
-    filter 0.6s var(--mu-ease);
+    opacity 0.8s var(--mu-ease),
+    transform 0.9s var(--mu-ease),
+    filter 0.8s var(--mu-ease);
 }
-.slidev-layout.mu .slidev-vclick-hidden {
-  transform: translateY(14px) scale(0.985);
+.mu-next-enter-from,
+.mu-prev-leave-to {
+  opacity: 0;
+  transform: scale(1.045);
+  filter: blur(12px);
+}
+.mu-next-leave-to,
+.mu-prev-enter-from {
+  opacity: 0;
+  transform: scale(0.965);
   filter: blur(8px);
 }
 
+/* содержимое входящего слайда догоняет фон с небольшой задержкой.
+   delay + duration не длиннее перехода самого слайда (0.9s): Vue снимает
+   классы по окончании корневого transition и оборвал бы хвост */
+:is(.mu-next-enter-active, .mu-prev-enter-active) :is(.mu-body, .statement-body) > :not(.split) {
+  transition:
+    opacity 0.7s var(--mu-ease) 0.15s,
+    transform 0.75s var(--mu-ease) 0.12s;
+}
+:is(.mu-next-enter-from, .mu-prev-enter-from) :is(.mu-body, .statement-body) > :not(.split) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* ---------- появление по клику ---------- */
+/* три такта: карточка выходит из расфокуса, текст поднимается следом,
+   последней вспыхивает точка-индикатор */
+
+.slidev-layout.mu .slidev-vclick-target {
+  transition:
+    opacity 0.7s var(--mu-ease),
+    transform 1s var(--mu-ease),
+    filter 0.8s var(--mu-ease);
+}
+.slidev-layout.mu .slidev-vclick-hidden {
+  transform: translateY(22px) scale(0.97);
+  filter: blur(10px);
+}
+
+.slidev-layout.mu :is(.thesis, .row, .offer-item) p {
+  transition:
+    transform 1s var(--mu-ease) 0.1s,
+    opacity 0.8s var(--mu-ease) 0.1s;
+}
+.slidev-layout.mu :is(.thesis, .row, .offer-item).slidev-vclick-hidden p {
+  transform: translateY(45%);
+  opacity: 0;
+}
+
+.slidev-layout.mu .thesis::before,
+.slidev-layout.mu .row::before,
+.slidev-layout.mu .offer-item p::before {
+  transition:
+    transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.32s,
+    opacity 0.4s ease 0.32s;
+}
+.slidev-layout.mu .thesis.slidev-vclick-hidden::before,
+.slidev-layout.mu .row.slidev-vclick-hidden::before,
+.slidev-layout.mu .offer-item.slidev-vclick-hidden p::before {
+  transform: scale(0);
+  opacity: 0;
+}
+
+/* картинка в карточке «проявляется» из приглушённого цвета */
+.slidev-layout.mu .offer-item img {
+  transition: filter 1.2s var(--mu-ease) 0.05s;
+}
+.slidev-layout.mu .offer-item.slidev-vclick-hidden img {
+  filter: saturate(0.2) brightness(0.55);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .slidev-layout.mu .slidev-vclick-target {
+  .mu-next-enter-active,
+  .mu-next-leave-active,
+  .mu-prev-enter-active,
+  .mu-prev-leave-active {
+    transition: opacity 0.3s linear;
+  }
+  .mu-next-enter-from,
+  .mu-next-leave-to,
+  .mu-prev-enter-from,
+  .mu-prev-leave-to {
+    transform: none;
+    filter: none;
+  }
+  :is(.mu-next-enter-from, .mu-prev-enter-from) :is(.mu-body, .statement-body) > :not(.split) {
+    transform: none;
+  }
+  .slidev-layout.mu .slidev-vclick-target,
+  .slidev-layout.mu :is(.thesis, .row, .offer-item) p {
     transition: opacity 0.2s linear;
   }
-  .slidev-layout.mu .slidev-vclick-hidden {
+  .slidev-layout.mu .slidev-vclick-hidden,
+  .slidev-layout.mu :is(.thesis, .row, .offer-item).slidev-vclick-hidden p,
+  .slidev-layout.mu .thesis.slidev-vclick-hidden::before,
+  .slidev-layout.mu .row.slidev-vclick-hidden::before,
+  .slidev-layout.mu .offer-item.slidev-vclick-hidden p::before {
     transform: none;
     filter: none;
   }
