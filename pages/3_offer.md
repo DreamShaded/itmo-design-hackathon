@@ -41,6 +41,18 @@ layout: cp-slide
 layout: cp-slide
 ---
 
+<figure class="bleed">
+  <img src="/images/vr-capsules.jpg" alt="Пятеро людей в VR-очках сидят в прозрачных футуристических капсулах">
+</figure>
+
+<!--
+Пятеро в VR-капсулах.
+-->
+
+---
+layout: cp-slide
+---
+
 ## Зачем
 
 <div class="cards big rows" style="grid-template-columns: 1fr">
