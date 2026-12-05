@@ -13,6 +13,18 @@ contentPos: center
 layout: cp-slide
 ---
 
+<figure class="photo-fill">
+  <img src="/images/vr-capsules.jpg" alt="Пятеро людей в VR-очках сидят в прозрачных футуристических капсулах">
+</figure>
+
+<!--
+Пятеро в VR-капсулах.
+-->
+
+---
+layout: cp-slide
+---
+
 ## Что предлагаем
 
 <div class="cards big media" style="grid-template-columns: repeat(3, 1fr)">
@@ -35,18 +47,6 @@ layout: cp-slide
 [click] VR-шлем.
 [click] Чип.
 [click] Сны.
--->
-
----
-layout: cp-slide
----
-
-<figure class="photo-fill">
-  <img src="/images/vr-capsules.jpg" alt="Пятеро людей в VR-очках сидят в прозрачных футуристических капсулах">
-</figure>
-
-<!--
-Пятеро в VR-капсулах.
 -->
 
 ---
