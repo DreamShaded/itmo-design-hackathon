@@ -16,11 +16,9 @@ actTitle: ALTERNATIVES
 layout: cp-slide
 ---
 
-## Панковать или другие субкультуры
 
-<figure class="photo">
+<figure class="photo full">
   <img src="/images/punks.jpg" class="shot" alt="Панки с ирокезами на улице">
-  <figcaption>фото: lenta.ru</figcaption>
 </figure>
 
 <!--
@@ -31,9 +29,21 @@ layout: cp-slide
 layout: cp-slide
 ---
 
-## гачимучи
 
-<figure class="photo">
+<figure class="photo full">
+  <img src="/images/orgy.jpg" class="shot" alt="Иллюстрация: пир и оргия в Древнем Риме">
+</figure>
+
+<!--
+Оргии.
+-->
+
+---
+layout: cp-slide
+---
+
+
+<figure class="photo full">
   <img src="/images/gachimuchi.jpg" class="shot" alt="Коллаж из мемов «гачимучи»">
 </figure>
 
@@ -45,13 +55,30 @@ layout: cp-slide
 layout: cp-slide
 ---
 
-## Спиться или наркотики
 
-<figure class="photo">
+<figure class="photo full">
   <img src="/images/drink.jpg" class="shot" alt="Человек в капюшоне сидит у стены рядом с бутылками">
-  <figcaption>фото: vgazetepv.ru</figcaption>
 </figure>
 
 <!--
 Спиться или наркотики.
+-->
+
+---
+layout: cp-slide
+---
+
+## Или попроще
+
+<PhotoStack :photos="[
+  { src: '/images/life-athlete.jpg', alt: 'Спортсмен-бегун после забега' },
+  { src: '/images/life-ballerina.jpg', alt: 'Балерина на сцене' },
+  { src: '/images/life-janitor.jpg', alt: 'Дворник на московской улице', title: 'Фото: Svetlov Artem, CC BY 4.0, Wikimedia Commons' },
+  { src: '/images/life-doctor.jpg', alt: 'Врач со стетоскопом', title: 'Фото: Shixart1985, CC BY 2.0, Wikimedia Commons' },
+]" />
+
+
+<!--
+Или попроще.
+Каждую секунду добавляется фото: спортсмен, балерина, дворник, врач.
 -->

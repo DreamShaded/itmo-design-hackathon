@@ -141,6 +141,167 @@
   text-wrap: balance;
 }
 
+/* финальный призыв: маджента и глитч */
+.slidev-layout.cp .fullscreen.final {
+  font-size: 7rem;
+  color: var(--cp-magenta);
+  text-shadow: 3px 0 var(--cp-cyan), -3px 0 var(--cp-yellow), 0 0 24px rgba(255, 42, 109, 0.6);
+  animation: cp-glitch 4s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slidev-layout.cp .fullscreen.final {
+    animation: none;
+  }
+}
+
+/* крупные карточки-тезисы: занимают экран, текст ~40px */
+.slidev-layout.cp .cards.big {
+  gap: 1.25rem;
+}
+.slidev-layout.cp .cards.big .card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  padding: 1.25rem 1.5rem;
+}
+.slidev-layout.cp .cards.big .card-lead {
+  font-size: 2.5rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* прямоугольные карточки-панели: номер, штрихкод, неоновое свечение */
+.slidev-layout.cp .cards.rect {
+  counter-reset: rect;
+}
+.slidev-layout.cp .cards.rect .card {
+  counter-increment: rect;
+  clip-path: none;
+  border: 2px solid var(--edge);
+  background:
+    linear-gradient(135deg, rgba(0, 240, 255, 0.08), transparent 55%),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 6px, transparent 6px 12px),
+    var(--cp-panel);
+  box-shadow: 0 0 18px -4px var(--edge), inset 0 0 22px rgba(0, 0, 0, 0.6);
+  padding: 2.25rem 1.5rem 1.75rem;
+}
+.slidev-layout.cp .cards.rect .card.ok {
+  background:
+    linear-gradient(135deg, rgba(249, 240, 2, 0.1), transparent 55%),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 6px, transparent 6px 12px),
+    var(--cp-panel);
+}
+.slidev-layout.cp .cards.rect .card.no {
+  background:
+    linear-gradient(135deg, rgba(255, 42, 109, 0.12), transparent 55%),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 6px, transparent 6px 12px),
+    var(--cp-panel);
+}
+/* номер панели сверху слева (переопределяем плашку-подложку обычной .card) */
+.slidev-layout.cp .cards.rect .card::before {
+  content: "// " counter(rect, decimal-leading-zero);
+  inset: auto;
+  top: 0.5rem;
+  left: 0.75rem;
+  z-index: 1;
+  clip-path: none;
+  background: none;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--edge);
+}
+/* штрихкод снизу справа */
+.slidev-layout.cp .cards.rect .card::after {
+  content: "";
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.6rem;
+  width: 76px;
+  height: 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--edge) 0 2px,
+    transparent 2px 4px,
+    var(--edge) 4px 5px,
+    transparent 5px 9px
+  );
+  opacity: 0.55;
+}
+
+/* HUD-кольцо у заголовка: два пунктирных кольца крутятся навстречу */
+.slidev-layout.cp .hud-ring {
+  position: absolute;
+  top: -0.75rem;
+  right: 0.5rem;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px dashed var(--cp-magenta);
+  box-shadow: 0 0 16px rgba(255, 42, 109, 0.45);
+  animation: cp-spin 14s linear infinite;
+  pointer-events: none;
+}
+.slidev-layout.cp .hud-ring::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 2px dotted var(--cp-cyan);
+  animation: cp-spin 6s linear infinite reverse;
+}
+.slidev-layout.cp .hud-ring::after {
+  content: "";
+  position: absolute;
+  inset: 40px;
+  border-radius: 50%;
+  background: var(--cp-yellow);
+  box-shadow: 0 0 12px var(--cp-yellow);
+}
+@keyframes cp-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* полоса «поток данных» под заголовком */
+.slidev-layout.cp .data-line {
+  width: 100%;
+  height: 4px;
+  margin: -0.5rem 0 1.25rem;
+  background:
+    repeating-linear-gradient(90deg, var(--cp-cyan) 0 18px, transparent 18px 24px, var(--cp-magenta) 24px 30px, transparent 30px 40px);
+  background-size: 200% 100%;
+  opacity: 0.7;
+  animation: cp-stream 3s linear infinite;
+}
+@keyframes cp-stream {
+  to {
+    background-position: -80px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slidev-layout.cp .hud-ring,
+  .slidev-layout.cp .hud-ring::before,
+  .slidev-layout.cp .data-line {
+    animation: none;
+  }
+}
+
+/* крупные тезисы строками во всю ширину, когда фразы длинные */
+.slidev-layout.cp .cards.big.rows .card {
+  min-height: 96px;
+}
+
+/* подпись с лицензиями фото */
+.slidev-layout.cp .credits {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: var(--cp-dim);
+}
+
 /* крупный вопрос/тезис под заголовком */
 .slidev-layout.cp .lead {
   margin: 0;
@@ -171,6 +332,10 @@
   max-height: 340px;
   max-width: 100%;
   width: auto;
+}
+/* слайд-картинка без заголовка: фото на всю высоту под HUD */
+.slidev-layout.cp .photo.full img {
+  max-height: 440px;
 }
 .slidev-layout.cp .photo figcaption {
   font-size: 1rem;
