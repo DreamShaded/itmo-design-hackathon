@@ -37,7 +37,7 @@ const gradientId = computed(() => `mu-progress-${$page.value}`);
         :stroke-dashoffset="CIRCUMFERENCE * (1 - ratio)"
       />
     </svg>
-    <span class="count">{{ $page }} / {{ total }}</span>
+    <span class="count"><span class="current">{{ $page }}</span> / {{ total }}</span>
   </div>
 </template>
 
@@ -54,6 +54,13 @@ const gradientId = computed(() => `mu-progress-${$page.value}`);
   font-family: var(--mu-body);
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
+}
+/* номер слайда всегда шириной в две цифры: при переходе 9 → 10 блок
+   не сдвигается (цифры моноширинные за счёт tabular-nums) */
+.current {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
 }
 svg {
   transform: rotate(-90deg);
