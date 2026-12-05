@@ -1,8 +1,15 @@
 # itmo-design-hackathon
 
 Доклад для ITMO Design Hackathon на Slidev в киберпанк-оформлении.
-Базовая тема — `../slidev-theme-vzhyx` (шрифт JetBrains Mono), всё
-киберпанк-оформление лежит в самой колоде.
+Базовая тема — копия `slidev-theme-vzhyx` в `./slidev-theme-vzhyx` (шрифт
+JetBrains Mono), всё киберпанк-оформление лежит в самой колоде.
+
+Опубликован на GitHub Pages: <https://dreamshaded.github.io/itmo-design-hackathon/>.
+Деплой — `.github/workflows/deploy.yml` на каждый push в `main`.
+
+Репозиторий — сабмодуль монорепо `speech-and-reports`. Скрипт `pnpm dev`
+ходит в общий лаунчер `../scripts/slidev-dev.mjs`, поэтому работает только
+внутри монорепо; в отдельном клоне запускай `pnpm exec slidev`.
 
 ```bash
 pnpm install

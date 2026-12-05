@@ -2,6 +2,7 @@
   "name": "itmo-design-hackathon",
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@12.10.1",
   "scripts": {
     "build": "slidev build",
     "dev": "node ../scripts/slidev-dev.mjs .",

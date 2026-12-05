@@ -1,5 +1,5 @@
 ---
-theme: ../slidev-theme-vzhyx
+theme: ./slidev-theme-vzhyx
 colorSchema: dark
 title: "ITMO Design Hackathon"
 transition: slide-left
