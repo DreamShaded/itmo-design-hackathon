@@ -41,7 +41,7 @@ layout: cp-slide
 layout: cp-slide
 ---
 
-<figure class="bleed">
+<figure class="photo-fill">
   <img src="/images/vr-capsules.jpg" alt="Пятеро людей в VR-очках сидят в прозрачных футуристических капсулах">
 </figure>
 
