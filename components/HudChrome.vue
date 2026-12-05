@@ -18,11 +18,13 @@ const FALLBACK_ACT = { act: "00", title: "BOOT" };
 const { $page } = useSlideContext();
 const { slides, total } = useNav();
 
-// Акт = ближайший предыдущий слайд с layout: cp-chapter (его act / actTitle)
+// Акт = ближайший предыдущий слайд (включая текущий) с act во фронтматтере.
+// Обычно это cp-chapter, но act / actTitle можно задать на любом layout'е —
+// например, на первом слайде акта без отдельного разделителя.
 const act = computed(() => {
 	for (let i = $page.value - 1; i >= 0; i--) {
 		const fm = slides.value[i]?.meta?.slide?.frontmatter;
-		if (fm?.layout === "cp-chapter" && fm.act !== undefined) {
+		if (fm?.act !== undefined) {
 			return {
 				act: String(fm.act).padStart(2, "0"),
 				title: String(fm.actTitle ?? ""),

@@ -28,14 +28,16 @@ pnpm export
 | `cp-cols` | две колонки, правая через `::right::` | `leftWidth`, `rightAlign` |
 
 HUD (`components/HudChrome.vue`) сам показывает текущий акт
-(`NODE_XX · actTitle` ближайшего предыдущего `cp-chapter`), номер слайда и
-прогресс.
+(`NODE_XX · actTitle` ближайшего предыдущего слайда с `act` во фронтматтере:
+обычно `cp-chapter`, но подойдёт любой layout), номер слайда и прогресс.
 
 ## CSS-классы (`style.css`)
 
 `.cards` + `.card` (`.ok` — жёлтый вывод, `.no` — маджента-проблема),
 `.stat` + `.gnum`, `.flow` + `.arrow`, `.chip` (`.magenta`, `.yellow`),
-`.term` (`.prompt`, `.done`), `.neon`, `img.shot`, `.id-card`.
+`.term` (`.prompt`, `.done`), `.neon`, `img.shot`, `.id-card`,
+`h2.pivot` (одна крупная фраза на слайде), `.lead`, `.card-lead`,
+`figure.photo` (фото под заголовком + `figcaption` с источником).
 
 `.term` вешаем только на `<pre>`: внутри `<div>` компилятор Vue схлопывает
 переводы строк, и терминал превращается в одну строку.

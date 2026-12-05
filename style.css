@@ -95,7 +95,7 @@
   margin: 0 0 1.25rem;
 }
 /* префикс-маркер у заголовка слайда */
-.slidev-layout.cp:not(.cp-chapter) h2::before {
+.slidev-layout.cp:not(.cp-chapter) h2:not(.pivot)::before {
   content: "▮ ";
   color: var(--cp-magenta);
 }
@@ -109,11 +109,59 @@
   margin: 0 0 0.5rem;
 }
 
+/* слайд-поворот: одна крупная фраза по центру, с глитчем */
+.slidev-layout.cp h2.pivot {
+  max-width: 18ch;
+  margin: 0;
+  font-size: 3.5rem;
+  line-height: 1.08;
+  text-wrap: balance;
+  animation: cp-glitch 6s infinite;
+  text-shadow: 2px 0 var(--cp-magenta), -2px 0 var(--cp-cyan);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slidev-layout.cp h1,
-  .slidev-layout.cp-chapter h2 {
+  .slidev-layout.cp-chapter h2,
+  .slidev-layout.cp h2.pivot {
     animation: none;
   }
+}
+
+/* крупный вопрос/тезис под заголовком */
+.slidev-layout.cp .lead {
+  margin: 0;
+  max-width: 24ch;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--cp-cyan);
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+  text-wrap: balance;
+}
+.slidev-layout.cp .card-lead {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+/* фото на слайде: вписываем в высоту под заголовком, подпись-источник */
+.slidev-layout.cp .photo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+.slidev-layout.cp .photo img {
+  max-height: 340px;
+  max-width: 100%;
+  width: auto;
+}
+.slidev-layout.cp .photo figcaption {
+  font-size: 1rem;
+  color: var(--cp-dim);
 }
 
 /* ---------- текстовые акценты ---------- */
