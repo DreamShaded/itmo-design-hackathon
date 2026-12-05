@@ -1,0 +1,14 @@
+{
+  "name": "itmo-design-hackathon",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "slidev build",
+    "dev": "node ../scripts/slidev-dev.mjs .",
+    "export": "slidev export"
+  },
+  "dependencies": {
+    "@slidev/cli": "^52.20.1",
+    "vue": "^3.5.43"
+  }
+}

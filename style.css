@@ -1,0 +1,359 @@
+/* Глобальные стили колоды «киберпанк». Инжектятся в корень, поэтому всё
+   оформление скоупим под .slidev-layout.cp, чтобы не течь в presenter UI.
+   Минимальный шрифт доклада — 16px (1rem). Шрифт — JetBrains Mono из
+   slidev-theme-vzhyx, внешних шрифтов нет: экспорт работает офлайн. */
+
+:root {
+  --cp-bg: #07060f;
+  --cp-bg-2: #0f0b24;
+  --cp-panel: #120f26;
+  --cp-text: #e8f6ff;
+  --cp-dim: rgba(232, 246, 255, 0.62);
+  --cp-cyan: #00f0ff;
+  --cp-magenta: #ff2a6d;
+  --cp-yellow: #f9f002;
+  --cp-violet: #9d4dff;
+  --cp-line: rgba(0, 240, 255, 0.55);
+  --cp-line-dim: rgba(0, 240, 255, 0.16);
+  --cp-grid: rgba(157, 77, 255, 0.09);
+  --cp-cut: 14px;
+}
+
+@keyframes cp-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* редкий сбой сигнала: каналы цвета разъезжаются на пару кадров */
+@keyframes cp-glitch {
+  0%, 92%, 100% {
+    text-shadow: 2px 0 var(--cp-magenta), -2px 0 var(--cp-cyan);
+    transform: none;
+  }
+  93% {
+    text-shadow: -4px 0 var(--cp-magenta), 4px 0 var(--cp-cyan);
+    transform: translateX(2px) skewX(-6deg);
+  }
+  95% {
+    text-shadow: 5px 1px var(--cp-magenta), -5px -1px var(--cp-cyan);
+    transform: translateX(-3px);
+  }
+  97% {
+    text-shadow: -2px 0 var(--cp-magenta), 2px 0 var(--cp-cyan);
+    transform: none;
+  }
+}
+
+/* ---------- основа слайда ---------- */
+
+.slidev-layout.cp {
+  color: var(--cp-text);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  /* место под HUD: шапка сверху, прогресс снизу */
+  padding: 3.25rem 2.75rem 3rem;
+  background-color: var(--cp-bg);
+  background-image:
+    /* сканлайны */
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    /* неоновые засветы по углам */
+    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(255, 42, 109, 0.16), transparent 70%),
+    radial-gradient(ellipse 55% 55% at 0% 100%, rgba(0, 240, 255, 0.12), transparent 70%),
+    /* сетка */
+    linear-gradient(var(--cp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-grid) 1px, transparent 1px),
+    linear-gradient(160deg, var(--cp-bg-2), var(--cp-bg) 60%);
+  background-size: auto, auto, auto, 40px 40px, 40px 40px, auto;
+}
+/* рамка vzhyx-темы не нужна: её роль играют уголки HUD */
+.slidev-layout.cp::before {
+  display: none;
+}
+.slidev-layout.cp .cp-body {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- заголовки ---------- */
+
+.slidev-layout.cp h1,
+.slidev-layout.cp h2 {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--cp-text);
+  opacity: 1;
+}
+.slidev-layout.cp h1 {
+  animation: cp-glitch 6s infinite;
+  text-shadow: 2px 0 var(--cp-magenta), -2px 0 var(--cp-cyan);
+}
+.slidev-layout.cp h2 {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  margin: 0 0 1.25rem;
+}
+/* префикс-маркер у заголовка слайда */
+.slidev-layout.cp:not(.cp-chapter) h2::before {
+  content: "▮ ";
+  color: var(--cp-magenta);
+}
+.slidev-layout.cp-chapter h2 {
+  animation: cp-glitch 7s infinite;
+  text-shadow: 2px 0 var(--cp-magenta), -2px 0 var(--cp-cyan);
+}
+.slidev-layout.cp h3 {
+  font-size: 1.25rem;
+  color: var(--cp-cyan);
+  margin: 0 0 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slidev-layout.cp h1,
+  .slidev-layout.cp-chapter h2 {
+    animation: none;
+  }
+}
+
+/* ---------- текстовые акценты ---------- */
+
+.slidev-layout.cp .sub { color: var(--cp-dim); }
+.slidev-layout.cp .cyan { color: var(--cp-cyan); }
+.slidev-layout.cp .magenta { color: var(--cp-magenta); }
+.slidev-layout.cp .yellow { color: var(--cp-yellow); }
+.slidev-layout.cp strong,
+.slidev-layout.cp b { color: var(--cp-yellow); }
+.slidev-layout.cp a {
+  color: var(--cp-cyan);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--cp-cyan);
+}
+
+/* неоновая подсветка слова */
+.slidev-layout.cp .neon {
+  color: var(--cp-cyan);
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.8), 0 0 18px rgba(0, 240, 255, 0.45);
+}
+.slidev-layout.cp .neon.magenta {
+  color: var(--cp-magenta);
+  text-shadow: 0 0 6px rgba(255, 42, 109, 0.8), 0 0 18px rgba(255, 42, 109, 0.45);
+}
+
+/* ---------- списки ---------- */
+
+.slidev-layout.cp ul > li::before {
+  content: "▸";
+  color: var(--cp-cyan);
+}
+.slidev-layout.cp ol > li::before {
+  content: counter(list-counter, decimal-leading-zero);
+  color: var(--cp-magenta);
+}
+.slidev-layout.cp ol > li {
+  padding-left: 2.2em;
+}
+
+/* ---------- карточки со срезанным углом ---------- */
+
+.slidev-layout.cp .cards {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+.slidev-layout.cp .card {
+  --edge: var(--cp-line);
+  position: relative;
+  isolation: isolate;
+  padding: 0.9rem 1.1rem;
+  /* фон = цвет рамки, внутренняя плашка в ::before на 1px меньше */
+  background: var(--edge);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cp-cut)) 0,
+    100% var(--cp-cut),
+    100% 100%,
+    var(--cp-cut) 100%,
+    0 calc(100% - var(--cp-cut))
+  );
+}
+.slidev-layout.cp .card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: linear-gradient(160deg, rgba(0, 240, 255, 0.07), transparent 60%), var(--cp-panel);
+  clip-path: inherit;
+}
+.slidev-layout.cp .card .ico {
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.slidev-layout.cp .card h3 {
+  margin-bottom: 0.3rem;
+}
+/* .ok — вывод / решение, жёлтый */
+.slidev-layout.cp .card.ok {
+  --edge: var(--cp-yellow);
+}
+.slidev-layout.cp .card.ok::before {
+  background: linear-gradient(160deg, rgba(249, 240, 2, 0.1), transparent 60%), var(--cp-panel);
+}
+/* .no — проблема / отказ, маджента */
+.slidev-layout.cp .card.no {
+  --edge: var(--cp-magenta);
+}
+.slidev-layout.cp .card.no::before {
+  background: linear-gradient(160deg, rgba(255, 42, 109, 0.12), transparent 60%), var(--cp-panel);
+}
+
+/* ---------- крупная цифра + подпись ---------- */
+
+.slidev-layout.cp .stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.slidev-layout.cp .gnum {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--cp-yellow);
+  text-shadow: 0 0 14px rgba(249, 240, 2, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- цепочка шагов ---------- */
+
+.slidev-layout.cp .flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  width: 100%;
+}
+.slidev-layout.cp .flow > .card {
+  flex: 1;
+}
+.slidev-layout.cp .flow .arrow {
+  align-self: center;
+  font-size: 1.5rem;
+  color: var(--cp-magenta);
+  text-shadow: 0 0 8px rgba(255, 42, 109, 0.7);
+}
+
+/* ---------- чипы-теги ---------- */
+
+.slidev-layout.cp .chip {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  font-size: 1rem;
+  border: 1px solid var(--cp-cyan);
+  color: var(--cp-cyan);
+  margin: 0 0.4rem 0.4rem 0;
+}
+.slidev-layout.cp .chip.magenta {
+  border-color: var(--cp-magenta);
+  color: var(--cp-magenta);
+}
+.slidev-layout.cp .chip.yellow {
+  border-color: var(--cp-yellow);
+  color: var(--cp-yellow);
+}
+
+/* ---------- терминал ---------- */
+
+.slidev-layout.cp .term {
+  width: 100%;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--cp-line-dim);
+  border-left: 3px solid var(--cp-cyan);
+  padding: 0.8rem 1rem;
+  margin: 0;
+}
+/* не .ps / .pl и т.п.: такие короткие имена — утилиты UnoCSS (padding) */
+.slidev-layout.cp .term .prompt {
+  color: var(--cp-magenta);
+}
+.slidev-layout.cp .term .done {
+  color: var(--cp-yellow);
+}
+
+/* ---------- код ---------- */
+
+.slidev-layout.cp code {
+  color: var(--cp-cyan);
+}
+.slidev-layout.cp pre.shiki,
+.slidev-layout.cp .slidev-code {
+  font-size: 1rem !important;
+  background: rgba(0, 0, 0, 0.55) !important;
+  border: 1px solid var(--cp-line-dim);
+  border-left: 3px solid var(--cp-magenta);
+  border-radius: 0 !important;
+}
+
+/* ---------- таблицы ---------- */
+
+.slidev-layout.cp table {
+  border-collapse: collapse;
+}
+.slidev-layout.cp th,
+.slidev-layout.cp td {
+  font-size: 1.125rem;
+  padding: 0.35rem 0.9rem;
+  border-bottom: 1px solid var(--cp-line-dim);
+  text-align: left;
+}
+.slidev-layout.cp th {
+  color: var(--cp-magenta);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- картинки ---------- */
+
+/* скриншот в неоновой рамке */
+.slidev-layout.cp img.shot {
+  border: 1px solid var(--cp-cyan);
+  box-shadow: 0 0 0 4px rgba(0, 240, 255, 0.08), 0 0 24px rgba(0, 240, 255, 0.25);
+}
+
+/* ---------- ID-карта оператора (WHOAMI) ---------- */
+
+.slidev-layout.cp .id-card {
+  --edge: var(--cp-magenta);
+  width: 100%;
+  font-size: 1rem;
+}
+.slidev-layout.cp .id-card .avatar {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 0.8rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--cp-bg);
+  background: linear-gradient(135deg, var(--cp-magenta), var(--cp-violet));
+  clip-path: polygon(0 0, 80% 0, 100% 20%, 100% 100%, 20% 100%, 0 80%);
+}
+.slidev-layout.cp .id-card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.9rem;
+  margin: 0;
+}
+.slidev-layout.cp .id-card dt {
+  color: var(--cp-dim);
+}
+.slidev-layout.cp .id-card dd {
+  margin: 0;
+  color: var(--cp-text);
+}
