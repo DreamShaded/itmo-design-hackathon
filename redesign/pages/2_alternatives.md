@@ -42,7 +42,7 @@ layout: mu-slide
 layout: mu-slide
 ---
 
-<Exhibit src="/images/drink.jpg" alt="Человек в капюшоне сидит у стены рядом с бутылками" />
+<Exhibit src="/images/drugs.jpg" alt="Рисунок: довольный человечек со шприцем в руке" />
 
 <!--
 Спиться или наркотики.
