@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// HUD поверх слайда: уголки-скобки, шапка с текущим актом и номером
+// HUD поверх слайда: уголки-скобки, шапка с тегом события и номером
 // последовательности, полоска прогресса и индикатор «сеть онлайн».
 // Номер берём из контекста самого слайда ($page), а не из навигации:
 // в обзоре и при экспорте все слайды рендерятся одновременно, и
@@ -13,26 +13,9 @@ const props = defineProps({
 });
 
 const TAG = "ITMO//DESIGN_HACK";
-const FALLBACK_ACT = { act: "00", title: "BOOT" };
 
 const { $page } = useSlideContext();
-const { slides, total } = useNav();
-
-// Акт = ближайший предыдущий слайд (включая текущий) с act во фронтматтере.
-// Обычно это cp-chapter, но act / actTitle можно задать на любом layout'е —
-// например, на первом слайде акта без отдельного разделителя.
-const act = computed(() => {
-	for (let i = $page.value - 1; i >= 0; i--) {
-		const fm = slides.value[i]?.meta?.slide?.frontmatter;
-		if (fm?.act !== undefined) {
-			return {
-				act: String(fm.act).padStart(2, "0"),
-				title: String(fm.actTitle ?? ""),
-			};
-		}
-	}
-	return FALLBACK_ACT;
-});
+const { total } = useNav();
 
 const seq = computed(() => String($page.value).padStart(2, "0"));
 const totalPadded = computed(() => String(total.value).padStart(2, "0"));
@@ -50,7 +33,6 @@ const progress = computed(() =>
 
     <div v-if="!props.minimal" class="head">
       <span class="tag">{{ TAG }}</span>
-      <span class="node">NODE_{{ act.act }}<template v-if="act.title"> · {{ act.title }}</template></span>
       <span class="seq">SEQ {{ seq }}/{{ totalPadded }}</span>
     </div>
 
@@ -99,12 +81,8 @@ const progress = computed(() =>
   color: var(--cp-magenta);
   font-weight: 700;
 }
-.node {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 .seq {
+  margin-left: auto;
   color: var(--cp-yellow);
   font-variant-numeric: tabular-nums;
 }

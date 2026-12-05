@@ -2,8 +2,6 @@
 layout: cp-slide
 contentPos: center
 contentAlign: center
-act: 2
-actTitle: ALTERNATIVES
 ---
 
 <h2 class="pivot">А что, если прожить жизнь иначе?</h2>

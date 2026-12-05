@@ -23,13 +23,12 @@ pnpm export
 | Layout | Назначение | Фронтматтер |
 | --- | --- | --- |
 | `cp-cover` | обложка и финальный слайд: глитч-заголовок, сетка-пол | `event`, `date`, `tags` |
-| `cp-chapter` | разделитель акта: контурный номер, «загрузка модуля» | `act`, `actTitle` (латиницей, идёт в HUD) |
+| `cp-chapter` | разделитель акта: контурный номер, «загрузка модуля» | `act`, `actTitle` (латиницей) |
 | `cp-slide` | обычный слайд, по умолчанию контент сверху и по центру | `contentPos` (top/center/bottom), `contentAlign` (center/left) |
 | `cp-cols` | две колонки, правая через `::right::` | `leftWidth`, `rightAlign` |
 
-HUD (`components/HudChrome.vue`) сам показывает текущий акт
-(`NODE_XX · actTitle` ближайшего предыдущего слайда с `act` во фронтматтере:
-обычно `cp-chapter`, но подойдёт любой layout), номер слайда и прогресс.
+HUD (`components/HudChrome.vue`) показывает тег события, номер слайда
+и прогресс.
 
 ## CSS-классы (`style.css`)
 

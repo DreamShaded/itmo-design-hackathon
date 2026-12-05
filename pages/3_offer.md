@@ -1,8 +1,6 @@
 ---
 layout: cp-slide
 contentPos: center
-act: 3
-actTitle: OFFER
 ---
 
 <p class="fullscreen">Вы получите безопасный опыт</p>

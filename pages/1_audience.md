@@ -1,8 +1,6 @@
 ---
 layout: cp-slide
 contentPos: center
-act: 1
-actTitle: AUDIENCE
 ---
 
 <p class="fullscreen">поднимите руки, кто не сожалеет ни о чём в своей жизни</p>
